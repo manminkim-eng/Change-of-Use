@@ -67,6 +67,7 @@ EXTRA_CSS = """<style>
 #fig-s04_cur,#fig-s05_tgt{max-width:820px}
 #fig-s13_help_howto,#fig-s14_help_law,#fig-s15_help_judge{max-width:560px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media print,screen and (min-width:768px){.k1m td:first-child,.k1m th:first-child{white-space:nowrap}.k2 td:first-child{min-width:170px}}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 @media (max-width:760px){.tri{grid-template-columns:1fr}}
 @media print{
@@ -81,6 +82,7 @@ EXTRA_CSS = """<style>
 }
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
+KM = lambda t: '<div class="k1m">' + t + '</div>'   # 첫 칸 한 줄(화면 768px 이상 · 인쇄)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 def res_rows(e):
     m = e['mi']
@@ -254,13 +256,13 @@ b = a  → 같은 시설군   → 건축물대장 기재내용 변경신청  <sp
  ['제2호', '「국토의 계획 및 이용에 관한 법률」이나 그 밖의 관계 법령에서 정하는 용도제한에 적합한 범위에서 제1종 근린생활시설과 제2종 근린생활시설 상호 간의 용도변경'],
 ], ['구분', '원문']))}
 <p>다만, 아래 용도<b>로</b> 변경하는 경우는 임의변경에서 제외됩니다(같은 항 단서).</p>
-{BR(T([[a, b, c] for a, b, c in EXCL], ['별표 1', '용도', '해당 시설']))}
+{BR(KM(T([[a, b, c] for a, b, c in EXCL], ['별표 1', '용도', '해당 시설'])))}
 <div class="tip"><b>판정기 화면</b>판정기는 같은 시설군이면 모두 「건축물대장 변경신청 필요」로 표시하고, 임의변경 가능성은 설명 문구로 안내합니다. 예제 C(<a href="#s5-4">5-4</a>)처럼 제1종 ↔ 제2종 근린생활시설이면 위 제외 목록과 용도지역 제한을 직접 확인하십시오.</div>
 <h3 id="s4-6">4-6. 사용승인·설계 준용 (법 제19조 제5항 · 제6항)</h3>
-{T([
+{KM(T([
  ['사용승인(제22조) 준용', '허가 · 신고', '용도변경 부분 바닥면적 합계 100㎡ 이상', '500㎡ 미만이고 대수선 공사를 수반하지 않으면 제외'],
  ['설계(제23조 — 건축사) 준용', '허가', '용도변경 부분 바닥면적 합계 500㎡ 이상', '1층 축사를 공장으로 변경하는 경우로서 증축·개축·대수선이 없고 구조 안전·피난 등에 지장이 없는 경우 제외(시행령 제14조 제7항)'],
-], ['구분', '대상', '기준', '예외'])}
+], ['구분', '대상', '기준', '예외']))}
 <p>건축물대장 변경신청 대상(같은 시설군)에는 두 조항이 적용되지 않습니다.</p>
 <h3 id="s4-7">4-7. 허가·신고 서류 (시행규칙 제12조의2)</h3>
 {K(T([
