@@ -37,7 +37,7 @@ const SHOTS=[
  {id:'s08_proc',clip:'#rArea .card',union:'#rArea .wbox',m:[['#rArea .proc-list li:nth-child(1)','설계자 선정 — 500㎡ 이상 건축사'],['#rArea .proc-list li:nth-child(6)','사용승인 — 100㎡ 이상'],['#rArea .wbox','주의사항']]},
  {id:'s09_sumbar',clip:'.sum-bar-wrap',m:[['.sum-item:nth-child(1)','현재 용도'],['.sum-item:nth-child(3)','변경 용도'],['.sum-item:nth-child(5)','이동 방향'],['.sum-item:nth-child(6)','절차']]},
  {id:'s10_a4',pre:"goTab('print');scrollTo(0,0)",wait:1200,clip:'viewport',m:[['.mm-btn-print','인쇄 / PDF 저장'],['#btn-jpg','JPG 저장'],['#a4Page','A4 판정서']]},
- {id:'s11_a4page',clip:'#a4Page',m:[['.a4-head2','공사명 · 근거 · 작성일'],['sub:0','1. 판정 조건'],['sub:1','2. 판정 결과'],['sub:2','3. 시설군 분류'],['sub:3','4. 행정 절차'],['sub:4','5. 주의사항'],['sub:5','6. 적용 기준']]},
+ {id:'s11_a4page',clip:'#a4Page',m:[['.a4-head2','공사명 · 작성일 · 작성자'],['sub:0','1. 판정 조건'],['sub:1','2. 판정 결과'],['sub:2','3. 시설군 분류'],['sub:3','4. 행정 절차'],['sub:4','5. 주의사항'],['sub:5','6. 적용 기준']]},
  {id:'s12_ref',pre:"goTab('tref');scrollTo(0,0)",wait:800,clip:'#tref',m:[['#reftbl tbody tr:nth-child(1)','제1군 — 상위군'],['#reftbl tbody tr:nth-child(8)','제8군 — 교정시설 · 국방·군사시설'],['#tref .card:nth-child(2)','판정 기준 요약']]},
  {id:'s13_help_howto',pre:"goTab('tj');openModal()",wait:900,fixed:true,clip:'.modal-panel',m:[['mt:0','사용 방법'],['mt:1','관련 법규'],['mt:2','판정 기준']]},
  {id:'s14_help_law',pre:"goMtab('mlaw',document.querySelectorAll('.modal-tabs .mtab')[1]);document.querySelector('.modal-body').scrollTop=0",wait:800,fixed:true,clip:'.modal-panel',m:[]},
