@@ -10,6 +10,7 @@ const FREEZE=`(()=>{const T=new Date(2026,9,12,10,0,0).getTime();const D=Date;cl
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__card=(t)=>{const h=[...document.querySelectorAll('.chead')].find(e=>__vis(e)&&e.textContent.trim().startsWith(t));return h?h.closest('.card'):null;};
 window.__find=(sel)=>{
+if(sel.startsWith('box:')){const es=[...document.querySelectorAll(sel.slice(4))].filter(__vis);if(!es.length)return null;const rs=es.map(e=>e.getBoundingClientRect());const l=Math.min(...rs.map(r=>r.left)),t=Math.min(...rs.map(r=>r.top)),R=Math.max(...rs.map(r=>r.right)),B=Math.max(...rs.map(r=>r.bottom));return {getBoundingClientRect:()=>({left:l,top:t,width:R-l,height:B-t})};}   /* 2026-12-19 MM-FAB 가 단추를 각각 고정 배치해 #fab-group 상자가 0 — 단추들을 합친 상자 */
  if(sel.startsWith('card:'))return __card(sel.slice(5));
  if(sel.startsWith('sub:'))return document.querySelectorAll('#a4-body .a4-sub')[+sel.slice(4)]||null;
  if(sel.startsWith('mt:'))return document.querySelectorAll('.modal-tabs .mtab')[+sel.slice(3)]||null;
@@ -27,7 +28,7 @@ window.__ex=()=>{const r=lastResult;const mi=[...document.querySelectorAll('#rAr
    chead:(document.querySelector('#rArea .chead')||{}).textContent||'',procs:[...document.querySelectorAll('#rArea .proc-list .pt')].map(e=>e.textContent),warns:[...document.querySelectorAll('#rArea .wl li')].map(e=>e.textContent),
    sum:[...document.querySelectorAll('.sum-bar .sum-item')].map(e=>e.textContent.trim()),name:document.getElementById('a4ProjName').value};};`;
 const SHOTS=[
- {id:'s01_overview',pre:"__A(false)",clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar-wrap','요약 스트립'],['.law-banner','근거 안내'],['.steps-bar','진행 단계'],['card:📋 공사 정보','공사 정보'],['#fab-group','초기화 · 이용안내']]},
+ {id:'s01_overview',pre:"__A(false)",clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar-wrap','요약 스트립'],['.law-banner','근거 안내'],['.steps-bar','진행 단계'],['card:📋 공사 정보','공사 정보'],['box:#fab-group > .help-fab','초기화 · 이용안내']]},
  {id:'s02_tabs',clip:'.app-header',m:[['.tb:nth-of-type(1)','용도변경 판정'],['.tb:nth-of-type(2)','판정 결과'],['.tb:nth-of-type(3)','A4 판정서'],['.tb:nth-of-type(4)','시설군 참고'],['.tb-manual','매뉴얼'],['.hdr-right','근거 조문·시행일']]},
  {id:'s03_project',clip:'card:📋 공사 정보',m:[['#a4ProjName','공사명'],['#a4Author','작성자']]},
  {id:'s04_cur',clip:'card:STEP 01',m:[['grp:0|#gCur','제1군 — 상위'],['grp:6|#gCur','제7군 근린생활시설군'],['grp:7|#gCur','제8군 주거업무시설군'],['#gCur .fb.sc','현재 용도 — 공동주택'],['grp:8|#gCur','제9군 — 하위']]},
